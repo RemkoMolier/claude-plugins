@@ -1,0 +1,5 @@
+## {{ version.tag }} - {{ date | date(format="%Y-%m-%d") }}
+
+{% for commit in commits | unique(attribute="id") -%}
+- {% if commit.breaking_change %}**Breaking:** {% endif %}{{ commit.type }}{% if commit.scope %} ({{ commit.scope }}){% endif %}: {{ commit.summary | replace(from="<", to="\<") }}
+{% endfor %}

@@ -1,0 +1,67 @@
+#!/bin/sh
+# Runs a command that may run a repository's own code, out of reach of the owner's files,
+# keys, logins and settings:
+#
+#   isolated <folder> <command> [argument ...]
+#
+# The command starts in <folder>, the only place it can write, with a home of its own in
+# <folder>/home. It sees the system read-only, /etc included, and none of the caller's
+# environment. It has the network to fetch tools, and so reaches what listens on this computer
+# and around it. Needs bubblewrap (bwrap); without it, nothing is run.
+set -eu
+
+if [ $# -lt 2 ]; then
+  echo "usage: isolated <folder> <command> [argument ...]" >&2
+  exit 64
+fi
+if ! command -v bwrap >/dev/null; then
+  echo "isolated: bubblewrap (bwrap) is not installed, so nothing was run" >&2
+  exit 69
+fi
+if [ ! -d "$1" ]; then
+  echo "isolated: $1 is not a folder, so nothing was run" >&2
+  exit 66
+fi
+folder=$(realpath "$1")
+shift
+# A repository's own folder would get the home into it, and could be changed for good.
+at=$folder
+while [ "$at" != / ]; do
+  # A folder of git's, or the file that a worktree has; a sandbox may leave an empty one.
+  if [ -e "$at/.git/HEAD" ] || { [ -f "$at/.git" ] && [ -s "$at/.git" ]; }; then
+    echo "isolated: $folder is a repository or in one: give a new folder, with a copy inside" >&2
+    exit 64
+  fi
+  at=$(dirname "$at")
+done
+# The home of the user, whatever the environment says it is.
+owner=$(getent passwd "$(id -u)" | cut -d: -f6)
+for home in "$owner" "${HOME:-$owner}"; do
+  home=$(realpath -m "$home")
+  case "$home/" in
+    "${folder%/}"/*)
+      echo "isolated: $folder holds your home, so nothing was run" >&2
+      exit 64
+      ;;
+  esac
+done
+mkdir -p "$folder/home"
+
+# Programs, libraries and the system's settings, but not mise's, which name the owner's tools.
+set -- --chdir "$folder" -- "$@"
+[ ! -d /etc/mise ] || set -- --tmpfs /etc/mise "$@"
+for place in /bin /sbin /lib /lib64; do
+  if [ -L "$place" ]; then
+    set -- --symlink "usr$place" "$place" "$@"
+  elif [ -d "$place" ]; then
+    set -- --ro-bind "$place" "$place" "$@"
+  fi
+done
+exec bwrap --unshare-all --share-net --die-with-parent --new-session --clearenv \
+  --setenv PATH /usr/local/bin:/usr/bin:/bin --setenv LANG C.UTF-8 \
+  --setenv HOME "$folder/home" --setenv MISE_TRUSTED_CONFIG_PATHS "$folder" \
+  --setenv GIT_AUTHOR_NAME test --setenv GIT_AUTHOR_EMAIL test@example.org \
+  --setenv GIT_COMMITTER_NAME test --setenv GIT_COMMITTER_EMAIL test@example.org \
+  --ro-bind /usr /usr --ro-bind /etc /etc --proc /proc --dev /dev --tmpfs /tmp --tmpfs /run \
+  --ro-bind-try /run/systemd/resolve /run/systemd/resolve \
+  --bind "$folder" "$folder" "$@"

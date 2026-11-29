@@ -1,0 +1,10 @@
+{
+  "name": "repo-requirements",
+  "description": "The RemkoMolier account's requirements for its repositories, with agents that judge them",
+  "version": "0.1.0",
+  "author": {
+    "name": "Remko Molier"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/RemkoMolier/claude-plugins"
+}

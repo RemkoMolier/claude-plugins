@@ -1,0 +1,27 @@
+# Commit messages follow Conventional Commits; GitHub's own merge commits are exempt.
+ignore_merge_commits = true
+
+# Releases: docs/runbooks/release-a-plugin.md. `claude plugin tag` makes the tags, as
+# cocogitto's are neither annotated nor signed.
+tag_prefix = "v"
+monorepo_version_separator = "--"
+generate_mono_repository_global_tag = false
+generate_mono_repository_package_tags = false
+
+# A revert has to reach whoever has what it takes back.
+[commit_types]
+revert = { changelog_title = "Reverts", bump_patch = true }
+
+[monorepo.packages.repo-requirements]
+path = "plugins/repo-requirements"
+pre_bump_hooks = [
+  # Only the plugin's own version, not those of plugins it depends on, which are further in.
+  '''sed -i -E 's/^(  "version": ")[^"]*/\1{{version}}/' .claude-plugin/plugin.json''',
+  # The marketplace's entry names the release.
+  '''sed -i -E 's/("ref": "repo-requirements--v)[^"]*/\1{{version}}/' ../../.claude-plugin/marketplace.json''',
+  # cocogitto writes the changelog first, and not as the Markdown standard asks.
+  "rumdl fmt --quiet CHANGELOG.md",
+]
+
+[changelog]
+package_template = ".cog/changelog.tera"

@@ -1,0 +1,14 @@
+{
+  "name": "remkomolier-local",
+  "owner": {
+    "name": "Remko Molier"
+  },
+  "description": "The plugins of this repository as they are in the working tree, for work on the repository itself",
+  "plugins": [
+    {
+      "name": "repo-requirements",
+      "source": "./repo-requirements",
+      "description": "The RemkoMolier account's requirements for its repositories, with agents that judge them"
+    }
+  ]
+}
