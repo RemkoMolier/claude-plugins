@@ -91,10 +91,10 @@ No workflow runs a pull request's code with secrets or a write token, so there i
 Text from an event that anyone can write, such as titles, bodies and branch names, reaches a script only through an environment variable, never inline as `${{ … }}`.
 
 - **Why:** a workflow is code that runs with the repository's credentials; these are the usual ways it gets taken over.
-- **Meet it:** besides writing the workflows this way, check them with [actionlint](https://github.com/rhysd/actionlint), which uses [shellcheck](https://github.com/koalaman/shellcheck) for their scripts, and audit them with [zizmor](https://docs.zizmor.sh).
-  Pin all three in `mise.toml`, and run `actionlint` and `zizmor .` in the check task.
+- **Meet it:** besides writing the workflows this way, check them with [jactionlint](https://jactionlint.jdx.dev), which uses [shellcheck](https://github.com/koalaman/shellcheck) for their scripts, and audit them with [zizmor](https://docs.zizmor.sh).
+  Pin all three in `mise.toml`, and run `jactionlint --profile correctness` and `zizmor .` in the check task.
 - **Baseline:** BR-01.01, BR-01.03, AC-04.01.
-- **Look at:** actionlint, shellcheck and zizmor are pinned, and `actionlint` and `zizmor .` in the check task, as they find all of the above; what they let pass: a workflow without `permissions:` at its top whose jobs have their own, `permissions: write-all`, and Docker images without a digest (`@sha256:…`), as `container`, in `services`, as `uses: docker://…` and in the repository's own actions.
+- **Look at:** jactionlint, shellcheck and zizmor are pinned, and `jactionlint --profile correctness` and `zizmor .` in the check task, as they find all of the above; what they let pass: a workflow without `permissions:` at its top whose jobs have their own, `permissions: write-all`, and Docker images without a digest (`@sha256:…`), as `container`, in `services`, as `uses: docker://…` and in the repository's own actions.
   On GitHub, `actions-token`: `default_workflow_permissions` is `read` and `can_approve_pull_request_reviews` `false`; `actions`: `sha_pinning_required` is `true`.
 - **Judged:** by `security-officer`: whether each permission and secret is needed where it is given, and what zizmor's configuration or a comment keeps it from finding.
 
