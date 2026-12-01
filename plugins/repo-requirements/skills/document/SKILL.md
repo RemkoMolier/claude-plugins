@@ -32,9 +32,11 @@ Standards are not one of its kinds.
    If it would, it is a decision; if not, write the rule as a standard or the steps as a runbook.
 1. A rule without an alternative is a standard only.
 1. What a program or service from outside does is nobody's choice, so it is no rule.
-   It gets a reference note once a second place relies on it, here or in another repository, or at once if a decision relies on it, or data or safety is at stake; security counts as safety.
+   It gets a reference note once a second place relies on it, here or in another repository: one that says it, or would have to change if it were not so.
+   It gets one at once if a decision relies on it, or data or safety is at stake; security counts as safety.
    Until then it is a clause where it is needed.
    If several repositories rely on it, the note is in `RemkoMolier/.github`, and they link to it with its full address; otherwise it is in the one that relies on it.
+   A note in a public repository, such as that one, names a private one only as "a private repository", without its name or a link; the private one links to the note.
 1. A text that mixes why, what and how is split, and the parts link to each other.
 1. A folder starts with its first document.
    Write nothing for what is not there yet: no empty folder, no placeholder, no list of planned work.

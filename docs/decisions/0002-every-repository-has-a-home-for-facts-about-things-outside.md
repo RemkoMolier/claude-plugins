@@ -29,7 +29,7 @@ The [`document` skill](../../plugins/repo-requirements/skills/document/SKILL.md)
 
 ### Consequences
 
-- Good, because what depends on a fact is found from the fact, and a note goes when that goes.
+- Good, because a note leads to what depends on it, and goes when that goes; of a private repository, a public note only says that there is one.
 - Bad, because a note is one more document, and nothing notices by itself when a new version makes it untrue.
 - Bad, because a link into another repository does not change with it: a change there can make something untrue here without showing here.
-- Bad, because a note in `RemkoMolier/.github` is public, so what a private repository relies on has to fit there.
+- Bad, because a note in `RemkoMolier/.github` is public: what a private repository relies on has to fit there, and nothing there says which repository that is, or what of it depends on the note.

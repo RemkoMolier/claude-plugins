@@ -20,6 +20,8 @@ PARTS = {
 
 def parts(text: str) -> dict[str, str]:
     """The fields of a document's front matter and its sections, with what each says."""
+    if not text.startswith("---\n"):
+        return {}
     front, _, body = text.removeprefix("---\n").partition("\n---\n")
     fields = [line.partition(":")[::2] for line in front.splitlines()]
     sections = re.findall(
@@ -55,6 +57,7 @@ class ReferenceNotes(unittest.TestCase):
     def test_a_note_that_lacks_a_part_is_found(self):
         self.assertEqual(lacks(written(PARTS)), set())
         self.assertEqual(lacks(TEMPLATE), set(PARTS))
+        self.assertEqual(lacks("\n" + written(PARTS)), set(PARTS))
         for name in PARTS:
             with self.subTest(name):
                 without = {
