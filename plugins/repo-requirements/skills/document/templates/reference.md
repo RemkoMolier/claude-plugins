@@ -14,4 +14,4 @@ version: {the program and its version, or the service, if it has none}
 
 ## What depends on it
 
-- {Each document, rule, test or protection that relies on it, with a link}
+- {Each document, rule, test or protection that relies on it, with a link; into another repository, with its full address}

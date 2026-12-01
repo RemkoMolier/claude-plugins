@@ -7,7 +7,7 @@ description: Where each kind of fact belongs in a repository of the RemkoMolier 
 
 Each kind of fact has one home; anywhere else it is a link, with at most a clause naming it.
 The kinds follow [Diátaxis](https://diataxis.fr/): decisions are explanation, runbooks how-to guides, and reference notes reference.
-A standard says what ought to be, which none of its kinds does.
+Standards are not one of its kinds.
 
 | Kind of fact                                                                                            | Home                                                                 |
 | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -32,8 +32,9 @@ A standard says what ought to be, which none of its kinds does.
    If it would, it is a decision; if not, write the rule as a standard or the steps as a runbook.
 1. A rule without an alternative is a standard only.
 1. What a program or service from outside does is nobody's choice, so it is no rule.
-   It gets a reference note once a second place relies on it, or at once if a decision, data or safety does; security counts as safety.
+   It gets a reference note once a second place relies on it, here or in another repository, or at once if a decision relies on it, or data or safety is at stake; security counts as safety.
    Until then it is a clause where it is needed.
+   If several repositories rely on it, the note is in `RemkoMolier/.github`, and they link to it with its full address; otherwise it is in the one that relies on it.
 1. A text that mixes why, what and how is split, and the parts link to each other.
 1. A folder starts with its first document.
    Write nothing for what is not there yet: no empty folder, no placeholder, no list of planned work.
@@ -54,5 +55,7 @@ A section marked `<!-- optional -->` may be left out; leave the marks themselves
   Name a step you refer to by what it does, not by its number: numbers move, and a list that a paragraph splits starts again at 1.
   Check every command against the installed tool's own help before writing it down.
 - **A reference note** is `docs/reference/name.md`, for one fact or the few that belong together.
-  It says what is so and for which version, from which source, when that was tried or read, whether it was tried (`verified`) or only a source says it (`reported`), and what depends on it.
-  What depends on it has a clause and a link, and the note goes when that goes.
+  It says what is so and for which version, from which source, when that was tried or read, and what depends on it.
+  Its status is `verified` if all of it was tried, and otherwise `reported`, where each sentence that was tried says so.
+  What depends on it has a clause and a link; a decision has only the clause, as its text does not change on `main`.
+  The note goes when nothing depends on it any more.

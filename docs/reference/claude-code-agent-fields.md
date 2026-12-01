@@ -4,17 +4,19 @@ date: 2026-12-01
 version: Claude Code 2.1.326
 ---
 
-# Claude Code ignores an agent's unknown fields, and without tools gives it every tool
+# Claude Code ignores an agent's unknown fields, and does not limit an agent without tools
 
 Claude Code ignores a field it does not know in an agent's front matter, and reports no error.
-An agent without the field `tools` gets every tool that agents can have, Bash, Edit and Write among them.
-An agent whose `tools` is misspelled gets every tool as well.
-`claude plugin validate --strict` passes it, and the debug log (`claude --debug`) names the field.
+An agent whose `tools` is missing or misspelled gets the tools that Claude Code gives to agents, Agent, Bash, Edit and Write among them; in the background, which is the default, fewer than in the foreground, but these four in both.
+`claude plugin validate --strict` passes such an agent, although its help says that it fails on unrecognized fields.
+The debug log (`claude --debug`) names a misspelled field.
 
 ## Source
 
-- [Claude Code's documentation](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields) says both: "Claude Code ignores a field it doesn't recognize without reporting an error", and, of `tools`, "Inherits every tool available to subagents if omitted".
-- Tried with two agents of a plugin, and a local server in place of the API: for the one with `tools: Read, Grep, Glob`, Claude Code's request has these three tools, and for the one with `tool: Read, Grep, Glob` ten, Bash, Edit and Write among them.
+- [Claude Code's documentation](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields): "Claude Code ignores a field it doesn't recognize without reporting an error"; of `tools`, "Inherits every tool available to subagents if omitted"; and "Background subagents run with a smaller built-in tool set than foreground subagents".
+  For the debug log, it says since 2.1.296.
+- Tried with three agents of a plugin, and a local server in place of the API: with `tools: Read, Grep, Glob`, Claude Code's request had these three tools, in the foreground and in the background; with `tool: Read, Grep, Glob`, and without either, 10 in the foreground and 8 in the background, by default too.
+  `claude plugin validate --strict` passed all three, and the debug log named `tool`.
 
 ## What depends on it
 

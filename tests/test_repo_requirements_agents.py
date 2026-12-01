@@ -1,6 +1,6 @@
 """Tests that every requirement has its lines and its judge, and that the agents are limited as they say.
 
-A misspelled tools field gives an agent every tool, unnoticed:
+A misspelled tools field takes an agent's limits away, unnoticed:
 docs/reference/claude-code-agent-fields.md.
 """
 
