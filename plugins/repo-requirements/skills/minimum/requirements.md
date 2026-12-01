@@ -249,13 +249,14 @@ Merge commits, which GitHub writes itself, are exempt.
 
 ### 17. Documents have one home
 
-Each kind of fact has one home, as the `document` skill says, and the documents in `docs/` are decisions, standards or runbooks, each from its template.
+Each kind of fact has one home, as the `document` skill says, and the documents in `docs/` are decisions, standards, runbooks or reference notes, each from its template.
 Shell commands in Markdown can be pasted as written: no placeholder that the shell would read as something else, such as a redirection.
 A repository without documents needs none.
 
 - **Why:** a fact stated twice ends up true in one place only, and a command that cannot be run as written is run wrongly.
 - **Meet it:** the [`document` skill](../document/SKILL.md) has the taxonomy, the templates, and when to write which.
-- **Look at:** the Markdown files in `docs/` are in `decisions/`, `standards/` or `runbooks/`, with their template's sections; decisions are named and numbered without a gap, have a status and a date, and are in the index, `docs/decisions/README.md`, which has no template; a runbook's steps are numbered; `bash -n` takes every `sh` and `bash` block, and none has a placeholder in angle brackets that the shell would read.
+  What a repository already says about a program or service from outside gets its reference note when that text is next changed.
+- **Look at:** the Markdown files in `docs/` are in `decisions/`, `standards/`, `runbooks/` or `reference/`, with their template's sections; decisions are named and numbered without a gap, have a status and a date, and are in the index, `docs/decisions/README.md`, which has no template; a runbook's steps are numbered; a reference note has a status (`verified` or `reported`), a date, a version, a source and what depends on it, and none of them is empty; `bash -n` takes every `sh` and `bash` block, and none has a placeholder in angle brackets that the shell would read.
 - **Judged:** by `technical-writer`: that each fact is in its home, and that each command does what the text says.
   By `build-engineer`: that a runbook can be followed, and gone on with after it stopped.
 
