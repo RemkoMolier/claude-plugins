@@ -16,6 +16,11 @@ PARTS = {
     "Source": "- it says so",
     "What depends on it": "- a test",
 }
+# A fenced code block, as CommonMark has it: closed by at least as many of the same
+# character, or by the end of the document.
+FENCE = re.compile(
+    r"^ {0,3}((`|~)\2{2,}).*?(?:^ {0,3}\1\2*[ \t]*$|\Z)", re.MULTILINE | re.DOTALL
+)
 
 
 def parts(text: str) -> dict[str, str]:
@@ -23,6 +28,7 @@ def parts(text: str) -> dict[str, str]:
     if not text.startswith("---\n"):
         return {}
     front, _, body = text.removeprefix("---\n").partition("\n---\n")
+    body = FENCE.sub(lambda block: block[0].replace("\n", "\n "), body)
     fields = [line.partition(":")[::2] for line in front.splitlines()]
     sections = re.findall(
         r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", body, re.MULTILINE | re.DOTALL
@@ -65,6 +71,18 @@ class ReferenceNotes(unittest.TestCase):
                 }
                 self.assertEqual(lacks(written(without)), {name})
                 self.assertEqual(lacks(written(PARTS | {name: ""})), {name})
+
+    def test_a_heading_in_a_code_block_is_no_section(self):
+        # The second block is not closed by another character, or by a shorter fence.
+        for block in ("```markdown\n{}\n```", "~~~~\n```\n~~~\n{}\n~~~~"):
+            for name in ("Source", "What depends on it"):
+                with self.subTest(block, name=name):
+                    without = {other: s for other, s in PARTS.items() if other != name}
+                    fenced = block.format(f"## {name}\n\n{PARTS[name]}")
+                    note = written(without).replace(
+                        "# A note\n", f"# A note\n\n{fenced}\n"
+                    )
+                    self.assertEqual(lacks(note), {name})
 
 
 if __name__ == "__main__":
