@@ -16,7 +16,7 @@ shellcheck = "0.11.0"
 zizmor = "1.33.1"
 # claude plugin validate checks the manifests; it needs no login. The stable version, which
 # Renovate follows.
-claude = "2.1.326"
+claude = "2.1.332"
 
 [tasks.check]
 description = "Run every check of this repository"
