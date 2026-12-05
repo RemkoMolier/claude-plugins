@@ -37,8 +37,8 @@ I read every report and answer as soon as I can; these are personal projects, wi
 - `.claude-plugin/marketplace.json` lists the plugins, each with its last release.
 - `plugins/.claude-plugin/marketplace.json` lists them as they are in the working tree, for work on this repository: its `.claude/settings.json` registers it.
 - `plugins/<name>/` holds one plugin, with its manifest in `.claude-plugin/plugin.json`.
-- `tests/` holds the tests of the marketplace, the agents and the plugins' scripts.
-- `docs/` holds the decisions and the runbooks, such as how a plugin is released.
+- `tests/` holds the tests of the marketplace, the agents, the reference notes and the plugins' scripts.
+- `docs/` holds the decisions, the runbooks, such as how a plugin is released, and the reference: what programs and services from outside do.
 
 ## Licence
 

@@ -13,7 +13,7 @@ The plugin marketplace of the RemkoMolier GitHub account.
 - **A miss becomes a question:** when a real problem turns up that an agent should have found, the change that fixes it adds the question that would have found it, stated generally, to that agent.
 - **Documents** are in `docs/`, and their Markdown follows [the account's standard](https://github.com/RemkoMolier/.github/blob/main/docs/standards/markdown.md), which `mise run fmt` applies.
 - **Agents** judge and report, and what they run from a repository goes through `scripts/isolated`.
-  The tests list the tools of each, as Claude Code ignores a field it does not know and gives an agent without `tools` every tool.
+  The tests list the tools of each, as [a misspelled `tools` takes an agent's limits away, unnoticed](docs/reference/claude-code-agent-fields.md).
   Not editing is an instruction to those with Bash, not a limit: Bash can write.
 - **This repository meets its own requirements:** `/repo-requirements:public` shows where it stands.
 - **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): description`, such as `fix(skills): look at the tasks the check runs`.

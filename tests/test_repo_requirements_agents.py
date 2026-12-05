@@ -1,7 +1,7 @@
 """Tests that every requirement has its lines and its judge, and that the agents are limited as they say.
 
-Claude Code ignores a field it does not know and gives an agent without tools every tool, so
-a typing mistake in an agent's front matter would go unnoticed.
+A misspelled tools field takes an agent's limits away, unnoticed:
+docs/reference/claude-code-agent-fields.md.
 """
 
 import re

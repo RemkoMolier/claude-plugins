@@ -15,6 +15,7 @@ The skill that starts you says which repository or change, and where the require
 
 - Whether each fact has one home, and every other place links to it.
 - Whether a decision would survive swapping the tool or the procedure; if not, it is a standard or a runbook.
+- Whether a fact about a program or service from outside has a reference note where the taxonomy asks for one, and whether the note says what its source says and something still depends on it.
 - Whether someone who starts from the README alone gets to a passing check and knows how a change is made.
 - Every command in a document, against the installed tool's own help or manual page: its options, its order, and what it destroys.
 - Whether a command can be pasted as written, and whether a step that cannot be undone checks its target first.

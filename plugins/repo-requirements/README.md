@@ -39,7 +39,7 @@ Four agents judge that, each the requirements whose "Judged" line names it; the 
 
 ## Document
 
-`/repo-requirements:document` has the taxonomy of requirement 17, the templates for decisions, standards and runbooks, and when to write which.
+`/repo-requirements:document` has the taxonomy of requirement 17, the templates for decisions, standards, runbooks and reference notes, and when to write which.
 
 ## Left out
 
