@@ -11,7 +11,7 @@
         "source": "git-subdir",
         "url": "https://github.com/RemkoMolier/claude-plugins.git",
         "path": "plugins/repo-requirements",
-        "ref": "repo-requirements--v0.1.0"
+        "ref": "repo-requirements--v0.2.0"
       },
       "description": "The RemkoMolier account's requirements for its repositories, with agents that judge them"
     }
